@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校務DX 魔法プロンプト30選</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for preview area */
+        .preview-area::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .preview-area::-webkit-scrollbar-track {
+            background: #1f2937; 
+            border-radius: 4px;
+        }
+        .preview-area::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blue: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+                        green: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 700: '#15803d' },
+                        purple: { 50: '#faf5ff', 100: '#f3e8ff', 500: '#a855f7', 600: '#9333ea', 700: '#7e22ce' },
+                        orange: { 50: '#fff7ed', 100: '#ffedd5', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' },
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-gray-800 min-h-screen pb-20">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10 border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+                    校務DX 魔法プロンプト30選
+                </h1>
+                <p class="text-xs text-gray-500 mt-1">
+                    忙しい先生のための「コピペで終わる」生成AI活用ツール
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8">
+            <!-- JSで動的に生成 -->
+        </div>
+
+        <!-- Prompts Grid -->
+        <div id="prompts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- JSで動的に生成 -->
+        </div>
+
+    </main>
+
+    <script>
+        // --- データ定義 ---
+        const PROMPTS_DATA = [
+          // --- 教科指導 ---
+          {
+            id: 1,
+            category: '教科指導',
+            title: '01 単元指導計画(シラバス)',
+            description: '学習指導要領に準拠した詳細な単元計画を作成します。',
+            inputs: [
+              { id: 'subject', label: '科目名', placeholder: '例：数学I' },
+              { id: 'unit', label: '単元名', placeholder: '例：二次関数' },
+              { id: 'hours', label: '時間数', placeholder: '例：10' },
+            ],
+            template: `#命令書:
+
+【{{subject}}】の【{{unit}}】(全【{{hours}}】時間)の指導計画を作成してください。
+
+#制約条件:
+
+- 各時間の「学習内容」「到達目標」「主な活動」を記載すること。
+- 単元全体を通した「単元の目標 (知識・技能、思考・判断・表現、主体的に学習に取り組む態度)」を冒頭に明記すること。
+- 評価のタイミングと方法 (小テスト、レポート、観察など)も組み込むこと。
+- 学習指導要領に準拠した表現を用いること。
+
+#出力形式:
+
+単元目標、各時間の計画(表形式)、評価計画。`
+          },
+          {
+            id: 2,
+            category: '教科指導',
+            title: '02 授業導入(興味付け)',
+            description: '生徒の関心を引きつける「導入フック」を3パターン提案します。',
+            inputs: [
+              { id: 'theme', label: '単元名・テーマ', placeholder: '例：仮定法、フランス革命' },
+            ],
+            template: `#命令書:
+
+あなたはプレゼンテーションの専門家であり、高校教師です。【{{theme}}】の授業開始時、生徒の注意を一瞬で引きつける「導入フック」を3案提案してください。
+
+#制約条件:
+
+- 3つの案は、それぞれ異なるアプローチ (問いかけ型、物語型、衝撃の事実型など)で構成すること。
+- 所要時間は各2~3分で実施可能なものにすること。
+- 生徒の「なぜ?」 「面白そう!」を引き出す仕掛けが明確であること。
+
+#出力形式:
+
+案1、案2、案3とそれぞれの「狙い」を明記。`
+          },
+          {
+            id: 3,
+            category: '教科指導',
+            title: '03 難解用語の比喩解説',
+            description: '専門用語を高校生の身近な体験に例えて解説します。',
+            inputs: [
+              { id: 'term', label: '専門用語', placeholder: '例：エントロピー、機会費用' },
+            ],
+            template: `#命令書:
+
+【{{term}}】という概念を、全く予備知識のない高校生に直感的に理解させるための「例え話」を3つ考えてください。
+
+#制約条件:
+
+- 例え話は、高校生の身近な体験(部活、SNS、恋愛、ゲームなど)から選ぶこと。
+- 「AはBのようなもの」という一文で端的に表現し、その後に100字程度の補足説明をつけること。
+- 専門用語の核心的な性質を正確に保ちつつ、分かりやすさを優先すること。
+
+#出力形式:
+
+例え話1、2、3を箇条書きで。`
+          },
+          {
+            id: 4,
+            category: '教科指導',
+            title: '04 英語長文のレベル調整',
+            description: '英文を生徒の習熟度に合わせてリライトします。',
+            inputs: [
+              { id: 'level', label: '目標レベル', placeholder: '例：CEFR B1、英検準2級程度' },
+              { id: 'text', label: '元の英文', type: 'textarea', placeholder: 'ここに英文を貼り付け' },
+            ],
+            template: `#命令書:
+
+以下の英語長文を、【{{level}}】の生徒が理解できるレベルに書き換えてください。
+【
+{{text}}
+】
+
+#制約条件:
+
+- 文法・語彙をターゲットレベルに合わせて調整すること。
+- 内容の本質は維持したまま、表現を平易にすること。
+- 書き換え後の語数は元の文章の±20%以内とすること。
+- 書き換えた箇所について、「なぜこの表現に変えたか」の解説を付けること。
+
+#出力形式:
+
+書き換え後の英文、変更箇所の解説。`
+          },
+          {
+            id: 5,
+            category: '教科指導',
+            title: '05 ディスカッション設計',
+            description: '議論を活性化させる活動設計とファシリテーション案を作成します。',
+            inputs: [
+              { id: 'theme', label: 'テーマ・単元', placeholder: '例：AI社会の是非' },
+            ],
+            template: `#命令書:
+
+【{{theme}}】について、生徒同士の議論を活性化させるディスカッション活動を設計してください。
+
+#制約条件:
+
+- 議論のテーマ (論点)を明確に設定すること。
+- 対立する2つ以上の立場が存在し、「正解が一つではない」問いであること。
+- 活動の流れ(個人思考→グループ議論→全体共有) と各段階の所要時間を記載すること。
+- 教師のファシリテーションポイント (介入のタイミングや問いかけ例) も含めること。
+
+#出力形式:
+
+テーマ、活動の流れ、ファシリテーションポイント。`
+          },
+          {
+            id: 6,
+            category: '教科指導',
+            title: '06 探究学習テーマ生成',
+            description: '地域課題解決をテーマにした探究学習の案を生成します。',
+            inputs: [
+              { id: 'target', label: '学年・科目', placeholder: '例：高校1年生、総合的な探究の時間' },
+            ],
+            template: `#命令書:
+
+【{{target}}】の生徒向けに、地域課題の解決をテーマとした探究学習のテーマ案を5つ提案してください。
+
+#制約条件:
+
+- 各テーマは「問い」の形式で提示すること(例: 「○○はなぜ〜なのか?」 「○○を改善するにはどうすれば良いか?」)。
+- 高校生が実際に地域で調査・取材・実験が可能な現実的なスケールであること。
+- 地元の商店街、公共交通、環境問題、高齢化、観光振興など、具体的な地域課題を含むこと。
+- テーマごとに、調査のヒント (取材先候補、データ収集方法、協力依頼先など)も簡単に記載すること。
+- 地域の実情に合わせてカスタマイズできるよう、汎用性を持たせること。
+
+#出力形式:
+
+テーマ1~5、各テーマに「調査のヒント」を付記。`
+          },
+          {
+            id: 7,
+            category: '教科指導',
+            title: '07 評価ルーブリック作成',
+            description: '数値化しにくい評価基準（ルーブリック）を生成します。',
+            inputs: [
+              { id: 'task', label: '課題名・活動内容', placeholder: '例：英語プレゼンテーション' },
+            ],
+            template: `#命令書:
+
+【{{task}}】の評価ルーブリックを作成してください。
+
+#制約条件:
+
+- 評価観点は3~4項目とする。
+- 各観点について、A(優秀)、B(良好)、C(要改善) の3段階で具体的な記述を行うこと。
+- 記述は「〜できている」「~が見られる」といった観察可能な行動ベースで記載すること。
+- 生徒にも配布できる分かりやすい表現とすること。
+
+#出力形式:
+
+表形式で、観点×段階のマトリクスを出力。`
+          },
+          {
+            id: 8,
+            category: '教科指導',
+            title: '08 穴埋め問題生成(重要語句)',
+            description: '文脈から推測させる穴埋め問題を作成します。',
+            inputs: [
+              { id: 'unit', label: '単元名', placeholder: '例：冷戦構造' },
+            ],
+            template: `#命令書:
+
+【{{unit}}】の重要語句を定着させるための穴埋め問題を10問作成してください。
+
+#制約条件:
+
+- 穴埋め箇所は、単なる暗記ではなく「文脈から推測できる」ように設計すること。
+- 1問あたり50~80字程度の文章とすること。
+- 解答はページ末尾にまとめて記載すること。
+- 問題の難易度順 (易→難) に並べること。
+
+#出力形式:
+
+問題1~10、その後に解答一覧。`
+          },
+          {
+            id: 9,
+            category: '教科指導',
+            title: '09 小テスト作成(誤答分析付き)',
+            description: '誤答の理由解説付きの4択小テストを作成します。',
+            inputs: [
+              { id: 'subject', label: '科目名', placeholder: '例：数学I' },
+              { id: 'unit', label: '単元名', placeholder: '例：二次関数' },
+            ],
+            template: `#命令書:
+
+あなたはベテランの高校【{{subject}}】教師です。生徒の「深い理解」を促すための4択小テストを作成してください。単元は【{{unit}}】です。
+
+#制約条件:
+
+- 問題数は5問。
+- 難易度は基礎から応用へ段階的に。
+- 間違いの選択肢(誤答)は、「生徒が陥りやすい勘違い」に基づいて作成すること。
+- 各問題に、正解だけでなく「なぜその誤答を選んでしまうのか」という誤答分析解説をつけること。
+
+#出力形式:
+
+問題と、別枠で「教員用解説(誤答分析含む)」を出力。`
+          },
+          {
+            id: 10,
+            category: '教科指導',
+            title: '10 記述問題の採点基準表',
+            description: '記述式問題の客観的な採点基準を作成します。',
+            inputs: [
+              { id: 'score', label: '配点', placeholder: '例：10' },
+              { id: 'question', label: '問題文', type: 'textarea', placeholder: 'ここに問題文を貼り付け' },
+            ],
+            template: `#命令書:
+
+以下の記述問題の採点基準 (ルーブリック)を作成してください。
+
+【
+{{question}}
+】
+
+#制約条件:
+
+- 満点を【{{score}}】点とし、段階的な部分点の基準を設けること。
+- 「どの要素が含まれていれば何点」という形で、具体的かつ客観的に記述すること。
+- 採点者が迷わないよう、判定例 (こういう解答ならこの点数)も記載すること。
+- 公平性を担保するため、複数の採点者が同じ基準で採点できる明確さを持たせること。
+
+#出力形式:
+
+採点基準表、判定例。`
+          },
+
+          // --- 担任業務 ---
+          {
+            id: 11,
+            category: '担任業務',
+            title: '11 保護者会挨拶(信頼構築)',
+            description: '保護者会や学期初めの挨拶文を作成します。',
+            inputs: [
+              { id: 'grade', label: '学年', placeholder: '例：1年生' },
+              { id: 'term', label: '学期', placeholder: '例：1学期' },
+            ],
+            template: `#命令書:
+
+【{{grade}}】【{{term}}】の保護者会での担任挨拶の原稿を作成してください。
+
+#制約条件:
+
+- 所要時間3分程度(800~1000字)とすること。
+- 自己紹介、クラスの様子、今後の方針の3部構成とすること。
+- 保護者との「信頼関係構築」を最優先とし、誠実さと親しみやすさを両立させること。
+- 具体的なクラスのエピソードを1~2個盛り込むこと。
+- 「連携」「協力」のメッセージを伝えること。
+
+#出力形式:
+
+挨拶原稿(複数段落)。`
+          },
+          {
+            id: 12,
+            category: '担任業務',
+            title: '12 クラススローガン(レトリック)',
+            description: 'クラスの一体感を高めるスローガン案を作成します。',
+            inputs: [
+              { id: 'grade', label: '学年', placeholder: '例：2年生' },
+              { id: 'className', label: 'クラス名', placeholder: '例：3組' },
+            ],
+            template: `#命令書:
+
+【{{grade}}】【{{className}}】のクラススローガン候補を5案作成してください。
+
+#制約条件:
+
+- 各案は10~20字程度とすること。
+- レトリック技法(韻を踏む、対句、比喩、反復など)を活用し、印象に残る表現とすること。
+- ポジティブで前向きなメッセージを込めること。
+- 生徒が共感し、誇りを持てる内容とすること。
+- 各案に、「このスローガンに込めた意図」を簡潔に付記すること。
+
+#出力形式:
+
+スローガン案1~5、各案に「意図」を記載。`
+          },
+          {
+            id: 13,
+            category: '担任業務',
+            title: '13 学級通信(コピーライティング)',
+            description: '読みたくなる学級通信のタイトルとリード文を作成します。',
+            inputs: [
+              { id: 'number', label: '号数', placeholder: '例：5' },
+              { id: 'theme', label: 'テーマ', placeholder: '例：体育祭の振り返り' },
+            ],
+            template: `#命令書:
+
+学級通信【{{number}}】号のタイトルとリード文を作成してください。テーマは【{{theme}}】です。
+
+#制約条件:
+
+- タイトルは12字以内で、キャッチーかつ内容を端的に表すこと。
+- リード文は100字程度で、保護者と生徒の両方に「読みたい」と思わせる導入文とすること。
+- コピーライティングの技法 (問いかけ、意外性、共感など)を活用すること。
+- 堅苦しくなく、親しみやすいトーンで記載すること。
+
+#出力形式:
+
+タイトル、リード文。`
+          },
+          {
+            id: 14,
+            category: '担任業務',
+            title: '14 スマホルール策定(民主的)',
+            description: '生徒とルールを作るワークショップ案を作成します。',
+            inputs: [], // 固定プロンプト
+            template: `#命令書:
+
+クラスでのスマートフォン使用ルールを、生徒と共に策定するためのワークショップの進行案を作成してください。
+
+#制約条件:
+
+- 所要時間50分 (1コマ)で完結する内容とすること。
+- 教師が一方的に決めるのではなく、生徒の意見を引き出し、合意形成を図る民主的なプロセスを設計すること。
+- ワークの流れ(問題提起→個人思考→グループ討議→全体合意)を具体的に記載すること。
+- 最終的に「みんなで決めたルール」として定着させるための工夫を含めること。
+
+#出力形式:
+
+ワークショップの進行案 (時系列で記載)。`
+          },
+          {
+            id: 15,
+            category: '担任業務',
+            title: '15 コーチング面談リスト',
+            description: '生徒の気づきを促すオープンクエスチョンリストを作成します。',
+            inputs: [
+              { id: 'theme', label: 'テーマ', placeholder: '例：進路相談、学習方法' },
+            ],
+            template: `#命令書:
+
+【{{theme}}】をテーマとした生徒面談で使える「コーチング質問リスト」を10個作成してください。
+
+#制約条件:
+
+- 質問はすべてオープンクエスチョン (はい/いいえで答えられない形) とすること。
+- 生徒自身に「気づき」を促し、自己決定を支援する内容とすること。
+- 質問の順序を、浅い話題から深い内省へと段階的に設計すること。
+- 各質問に、「この質問の狙い」を簡潔に付記すること。
+
+#出力形式:
+
+質問1~10、各質問に「狙い」を記載。`
+          },
+          {
+            id: 16,
+            category: '担任業務',
+            title: '16 振り返りシート(メタ認知)',
+            description: '生徒のメタ認知を促す振り返りシートを作成します。',
+            inputs: [
+              { id: 'period', label: '期間・行事名', placeholder: '例：1学期、文化祭後' },
+            ],
+            template: `#命令書:
+
+【{{period}}】の振り返りシートを作成してください。生徒のメタ認知能力を育成する設問を含めてください。
+
+#制約条件:
+
+- 設問数は5~7問とすること。
+- 「できた/できなかった」の二択ではなく、「なぜそうなったか」「次にどうするか」を考えさせる記述式の設問を中心とすること。
+- 自己評価だけでなく、他者との関わりや学びの過程にも焦点を当てること。
+- 生徒が前向きに書ける問いかけとすること。
+
+#出力形式:
+
+設問1~7。`
+          },
+          {
+            id: 17,
+            category: '担任業務',
+            title: '17 所見作成(リフレーミング)',
+            description: '生徒の課題をポジティブに言い換えた所見文を作成します。',
+            inputs: [
+              { id: 'studentName', label: '生徒名', placeholder: '例：Aさん（イニシャル推奨）' },
+              { id: 'memo', label: '観察メモ', type: 'textarea', placeholder: '例：授業中のおしゃべりが多い、元気が良すぎる' },
+            ],
+            template: `#命令書:
+
+生徒【{{studentName}}】の通知表所見を作成してください。以下の観察メモをもとに、ポジティブな表現 (リフレーミング)で記載してください。
+
+【
+{{memo}}
+】
+
+#制約条件:
+
+- 150~200字程度とすること。
+- ネガティブな事実も、成長の余地や可能性として前向きに表現すること。
+- 具体的なエピソードを1つ以上含めること。
+- 保護者が読んで「この先生は子どもをよく見ている」と感じられる内容とすること。
+
+#出力形式:
+
+所見文(1段落)。`
+          },
+          {
+            id: 18,
+            category: '担任業務',
+            title: '18 推薦書作成(STAR法)',
+            description: 'STAR法を用いて説得力のある推薦書を作成します。',
+            inputs: [
+              { id: 'studentName', label: '生徒名', placeholder: '例：Aさん' },
+              { id: 'info', label: '生徒の情報', type: 'textarea', placeholder: '活動実績や苦労したエピソードなど' },
+            ],
+            template: `#命令書:
+
+生徒【{{studentName}}】の大学推薦書を作成してください。以下の情報をもとに、STAR法(Situation, Task, Action, Result) を用いて具体的に記述してください。
+
+【
+{{info}}
+】
+
+#制約条件:
+
+- 800~1000字程度とすること。
+- 抽象的な表現(「頑張り屋」「優しい」など)は避け、具体的なエピソードで示すこと。
+- STAR法の構造を意識し、状況→課題→行動→結果の流れで説明すること。
+- 大学側が「この生徒を受け入れたい」と思える説得力を持たせること。
+
+#出力形式:
+
+推薦文(複数段落)。`
+          },
+          {
+            id: 19,
+            category: '担任業務',
+            title: '19 受験生への励まし(心理学)',
+            description: '心理学の知見を活用した励ましのメッセージを作成します。',
+            inputs: [
+              { id: 'grade', label: '学年', placeholder: '例：高校3年生、受験直前期の生徒' },
+            ],
+            template: `#命令書:
+
+受験を控えた【{{grade}}】の生徒に向けた「励ましのメッセージ」を作成してください。心理学の知見 (成長マインドセット、自己効力感など)を活用してください。
+
+#制約条件:
+
+- 300~400字程度とすること。
+- 「頑張れ」といった抽象的な励ましではなく、具体的な行動や考え方のヒントを含めること。
+- 不安を和らげつつ、前向きな気持ちを引き出す内容とすること。
+- 心理学の概念を説明口調にせず、自然な語りかけの文体とすること。
+
+#出力形式:
+
+励ましのメッセージ(1段落)。`
+          },
+          {
+            id: 20,
+            category: '担任業務',
+            title: '20 個別面談記録(構造化記録)',
+            description: '面談内容をSOAP法で構造的に整理します。',
+            inputs: [
+              { id: 'studentName', label: '生徒名', placeholder: '例：Aさん' },
+              { id: 'memo', label: '面談メモ', type: 'textarea', placeholder: '面談で話した内容やメモ' },
+            ],
+            template: `#命令書:
+
+生徒【{{studentName}}】との個別面談の内容を、後で見返しやすい形式で記録してください。
+【
+{{memo}}
+】
+
+#制約条件:
+
+- SOAP(Subjective主観的情報、Objective客観的情報、Assessment評価、Plan計画)の形式で整理すること。
+- 生徒の発言(主観)と、教師が観察した事実(客観)を明確に区別すること。
+- 今後の支援方針や次回面談の目標を具体的に記載すること。
+- 300~400字程度でまとめること。
+- 個人情報に配慮し、第三者が読んでも経緯が分かる記録とすること。
+
+#出力形式:
+
+S(主観)、O(客観)、A(評価)、P(計画)の4項目に分けて記載。`
+          },
+
+          // --- 事務・校務 ---
+          {
+            id: 21,
+            category: '事務・校務',
+            title: '21 トラブル報告メール(危機管理)',
+            description: 'トラブル発生時の管理職への第一報メールを作成します。',
+            inputs: [
+              { id: 'detail', label: 'トラブル概要', type: 'textarea', placeholder: '日時、場所、状況など箇条書きで' },
+            ],
+            template: `#命令書:
+
+以下のトラブルについて、管理職への報告メールを作成してください。
+
+【
+{{detail}}
+】
+
+#制約条件:
+
+- 件名は内容が一目で分かる簡潔なものとすること。
+- 本文は、発生日時・場所・関係者・経緯・現状・今後の対応の6項目を明確に記載すること。
+- 事実と推測を明確に区別すること。
+- 緊急度・重要度が伝わる書き方とすること。
+- 簡潔かつ正確に、500字程度でまとめること。
+
+#出力形式:
+
+件名、本文(6項目に沿って記載)。`
+          },
+          {
+            id: 22,
+            category: '事務・校務',
+            title: '22 行事案内文(UXライティング)',
+            description: '保護者が行動しやすい行事案内文を作成します。',
+            inputs: [
+              { id: 'eventName', label: '行事名', placeholder: '例：体育祭、三者面談' },
+            ],
+            template: `#命令書:
+
+【{{eventName}}】の案内文を作成してください。UXライティングの視点で、保護者が「読みやすく、理解しやすく、行動しやすい」文章にしてください。
+
+#制約条件:
+
+- A4用紙1枚に収まる分量 (800~1000字程度)とすること。
+- 5W1H(いつ、どこで、誰が、何を、なぜ、どのように)を漏れなく記載すること。
+- 箇条書きや見出しを活用し、視認性を高めること。
+- 保護者が取るべきアクション (申込方法、持ち物、連絡先など)を明確にすること。
+
+#出力形式:
+
+案内文(見出し・本文・アクション項目)。`
+          },
+          {
+            id: 23,
+            category: '事務・校務',
+            title: '23 議事録&ToDo抽出',
+            description: '会議の文字起こしから議事録とToDoを抽出します。',
+            inputs: [
+              { id: 'text', label: '文字起こしデータ', type: 'textarea', placeholder: 'ZoomやTeamsの文字起こしテキスト' },
+            ],
+            template: `#命令書:
+
+以下の会議の音声文字起こしデータから、議事録とToDoリストを作成してください。
+【
+{{text}}
+】
+
+#制約条件:
+
+- 議事録は、「決定事項」「継続検討事項」「情報共有」の3つに分類して記載すること。
+- ToDoリストは、「担当者」「期限」「具体的なタスク」を明記すること。
+- 冗長な会話は削ぎ落とし、要点のみを簡潔にまとめること。
+- 議事録は800字程度、ToDoリストは箇条書き形式で5~10項目とすること。
+
+#出力形式:
+
+議事録(3分類)、ToDoリスト(表形式)。`
+          },
+          {
+            id: 24,
+            category: '事務・校務',
+            title: '24 Excel関数生成(高度)',
+            description: '複雑な要件を満たすExcel関数と解説を生成します。',
+            inputs: [
+              { id: 'requirement', label: '要件', type: 'textarea', placeholder: '例：A列の点数を5段階評価に変換し...' },
+            ],
+            template: `#命令書:
+
+以下の要件を満たすExcel関数を生成してください。
+
+【
+{{requirement}}
+】
+
+#制約条件:
+
+- 使用する関数名と、その組み合わせを明記すること。
+- 関数の引数について、具体的なセル範囲を例示すること。
+- 初心者でも理解できるよう、関数の動作ロジックを簡潔に解説すること。
+- 複雑な関数の場合は、段階的に組み立てる方法も示すこと。
+
+#出力形式:
+
+Excel関数(数式)、解説、具体例。`
+          },
+          {
+            id: 25,
+            category: '事務・校務',
+            title: '25 アンケート設問設計(バイアス排除)',
+            description: '中立的でバイアスのないアンケート設問を作成します。',
+            inputs: [
+              { id: 'purpose', label: '調査目的', placeholder: '例：学校行事の満足度調査' },
+            ],
+            template: `#命令書:
+
+【{{purpose}}】を目的としたアンケートの設問を10問作成してください。回答者の認知バイアスを排除した中立的な設問設計を心がけてください。
+
+#制約条件:
+
+- 誘導的な表現 (「~だと思いませんか?」など)を避けること。
+- 選択肢は、可能な限り網羅的かつ中立的に設定すること。
+- 「満足度」を問う設問では、5段階または7段階のリッカート尺度を使用すること。
+- 自由記述欄も2~3問含めること。
+- 各設問に、「この設問で何を測定するか」を簡潔に付記すること。
+
+#出力形式:
+
+設問1~10、各設問に「測定意図」を記載。`
+          },
+          {
+            id: 26,
+            category: '事務・校務',
+            title: '26 クレーム対応(共感と同調)',
+            description: '保護者への共感を示しつつ適切な返信文を作成します。',
+            inputs: [
+              { id: 'claim', label: 'クレーム内容', type: 'textarea', placeholder: 'クレームのメール本文や電話メモ（個人情報は削除）' },
+            ],
+            template: `#命令書:
+
+以下の保護者からのクレームに対する返信文を作成してください。共感と同調の違いを理解し、適切な対応文を記載してください。
+
+【
+{{claim}}
+】
+
+#制約条件:
+
+- まず相手の感情を受け止める「共感」の表現を冒頭に置くこと。
+- ただし、不適切な要求には「同調」せず、学校の方針や事実を丁寧に説明すること。
+- 謝罪が必要な場合は、何に対して謝罪するのかを明確にすること。
+- 今後の対応や改善策を具体的に示すこと。
+- 400~600字程度でまとめること。
+
+#出力形式:
+
+返信文(複数段落)。`
+          },
+          {
+            id: 27,
+            category: '事務・校務',
+            title: '27 稟議書作成(ROI提示)',
+            description: '導入したい物品やサービスの費用対効果を示す稟議書を作成します。',
+            inputs: [
+              { id: 'item', label: '物品・サービス', placeholder: '例：新型プロジェクター、英会話アプリ' },
+            ],
+            template: `#命令書:
+
+【{{item}}】の導入稟議書を作成してください。費用対効果を明確に示してください。
+
+#制約条件:
+
+- 導入の目的、期待される効果、費用、導入スケジュールを明記すること。
+- 効果は、可能な限り定量的に示すこと(例: 「作業時間が年間〇時間削減される」)。
+- 代替案との比較検討も記載すること。
+- 管理職が判断しやすいよう、結論を冒頭に置く構成とすること。
+- A4用紙1~2枚程度(1200~1600字) でまとめること。
+
+#出力形式:
+
+稟議書(見出し・本文・費用対効果の試算)。`
+          },
+          {
+            id: 28,
+            category: '事務・校務',
+            title: '28 HP記事作成(SEO/広報)',
+            description: 'SEOとPR視点を取り入れた学校HP用記事を作成します。',
+            inputs: [
+              { id: 'event', label: '行事名・活動名', placeholder: '例：体育祭、オーストラリア語学研修' },
+            ],
+            template: `#命令書:
+
+学校ホームページに掲載する【{{event}}】の記事を作成してください。SEOとPRの視点を取り入れてください。
+
+#制約条件:
+
+- タイトルは30字以内で、検索されやすいキーワードを含めること。
+- 本文は400~600字程度とし、5W1Hを明確にすること。
+- 学校の魅力や教育方針が伝わる内容を盛り込むこと。
+- 保護者、在校生、受験生・保護者の3者が読む想定で、それぞれに響く要素を含めること。
+- 最後に「お問い合わせ先」を記載すること。
+
+#出力形式:
+
+タイトル、本文、お問い合わせ先。`
+          },
+
+          // --- 部活動 ---
+          {
+            id: 29,
+            category: '部活動',
+            title: '29 練習メニュー(スポーツ科学)',
+            description: 'スポーツ科学に基づいた合理的な練習メニューを作成します。',
+            inputs: [
+              { id: 'club', label: '部活動名', placeholder: '例：野球部、バスケ部' },
+              { id: 'period', label: '期間', placeholder: '例：1週間、シーズン前' },
+            ],
+            template: `#命令書:
+
+【{{club}}】の【{{period}}】の練習メニューを作成してください。スポーツ科学の知見を取り入れてください。
+
+#制約条件:
+
+- 練習の目的(技術向上、体力強化、戦術理解など)を明確にすること。
+- ウォームアップ、メイン練習、クールダウンの3部構成とすること。
+- 過負荷の原則、超回復の考え方を踏まえ、適切な負荷と休養を組み込むこと。
+- 各メニューに所要時間と強度(高・中・低)を記載すること。
+- ケガ予防の観点も含めること。
+
+#出力形式:
+
+練習メニュー表(日付・時間・内容・目的・強度を記載)。`
+          },
+          {
+            id: 30,
+            category: '部活動',
+            title: '30 メンタル指導(ビジュアライゼーション)',
+            description: '試合前の緊張を味方につけるメンタルトレーニングスクリプトを作成します。',
+            inputs: [
+              { id: 'club', label: '部活動名', placeholder: '例：野球部、吹奏楽部' },
+            ],
+            template: `#命令書:
+
+【{{club}}】の生徒に対する、試合前のメンタルトレーニング (イメージトレーニング)のスクリプトを作成してください。
+
+#制約条件:
+
+- 所要時間5~10分で実施できる内容とすること。
+- リラックス→集中→イメージの3段階で構成すること。
+- 具体的な場面(試合開始、重要な局面、成功体験)を想起させる誘導文を含めること。
+- 落ち着いたトーンで、生徒が安心して取り組める語りかけの文体とすること。
+- スクリプトの後に、「このメンタルトレーニングの効果」を簡潔に解説すること。
+
+#出力形式:
+
+スクリプト(時系列で記載)、効果の解説。`
+          },
+        ];
+
+        const CATEGORIES = [
+            { id: '教科指導', icon: 'book-open', color: 'text-blue-600', bg: 'bg-blue-100', border: 'border-blue-500' },
+            { id: '担任業務', icon: 'users', color: 'text-green-600', bg: 'bg-green-100', border: 'border-green-500' },
+            { id: '事務・校務', icon: 'briefcase', color: 'text-purple-600', bg: 'bg-purple-100', border: 'border-purple-500' },
+            { id: '部活動', icon: 'trophy', color: 'text-orange-600', bg: 'bg-orange-100', border: 'border-orange-500' },
+        ];
+
+        // --- 状態管理 ---
+        let activeCategory = '教科指導';
+        // 入力値の状態: { [promptId]: { [inputId]: value } }
+        let inputsState = {};
+
+        // --- DOM要素 ---
+        const tabsContainer = document.getElementById('category-tabs');
+        const promptsContainer = document.getElementById('prompts-grid');
+
+        // --- 関数定義 ---
+
+        // 初期化
+        function init() {
+            renderTabs();
+            renderPrompts();
+        }
+
+        // タブの描画
+        function renderTabs() {
+            tabsContainer.innerHTML = CATEGORIES.map(cat => {
+                const isActive = activeCategory === cat.id;
+                const baseClass = "flex flex-col md:flex-row items-center justify-center gap-2 py-3 px-4 rounded-lg transition-all duration-200 border cursor-pointer";
+                const activeClass = `bg-white border-b-4 shadow-sm ${cat.color} border-gray-200 ${cat.border.replace('border-', 'border-b-')} transform -translate-y-1`;
+                const inactiveClass = "bg-gray-100 text-gray-500 border-transparent hover:bg-gray-200 hover:text-gray-700";
+                
+                return `
+                    <button 
+                        onclick="setActiveCategory('${cat.id}')"
+                        class="${baseClass} ${isActive ? activeClass : inactiveClass}"
+                        style="${isActive ? `border-color: transparent; border-bottom-color: currentColor;` : ''}"
+                    >
+                        <i data-lucide="${cat.icon}" class="${isActive ? cat.color : 'text-gray-400'}" width="20" height="20"></i>
+                        <span class="font-bold text-sm md:text-base">${cat.id}</span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // カテゴリ切り替え
+        window.setActiveCategory = (id) => {
+            activeCategory = id;
+            renderTabs();
+            renderPrompts();
+        };
+
+        // プロンプトカード一覧の描画
+        function renderPrompts() {
+            const filteredPrompts = PROMPTS_DATA.filter(p => p.category === activeCategory);
+            const categoryStyle = CATEGORIES.find(c => c.id === activeCategory);
+            
+            // Tailwindの色クラスから実際のCSS変数を取得するのは難しいため、色コードをマップするか、style属性でハードコードする
+            // ここでは簡易的にカテゴリ定義の色を使用
+            
+            // Border color extraction for left border
+            let borderColorCode = '#cbd5e1'; // default
+            if(categoryStyle.border.includes('blue')) borderColorCode = '#3b82f6';
+            if(categoryStyle.border.includes('green')) borderColorCode = '#22c55e';
+            if(categoryStyle.border.includes('purple')) borderColorCode = '#a855f7';
+            if(categoryStyle.border.includes('orange')) borderColorCode = '#f97316';
+
+            promptsContainer.innerHTML = filteredPrompts.map(prompt => {
+                const currentInputs = inputsState[prompt.id] || {};
+                
+                // 入力フォームHTMLの生成
+                const inputsHtml = prompt.inputs.length > 0 ? `
+                    <div class="space-y-3">
+                        ${prompt.inputs.map(input => `
+                            <div>
+                                <label class="block text-xs font-medium text-gray-700 mb-1">
+                                    ${input.label} <span class="text-red-500">*</span>
+                                </label>
+                                ${input.type === 'textarea' ? `
+                                    <textarea
+                                        class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors bg-white h-24 resize-none"
+                                        placeholder="${input.placeholder}"
+                                        oninput="handleInput(${prompt.id}, '${input.id}', this.value)"
+                                    >${currentInputs[input.id] || ''}</textarea>
+                                ` : `
+                                    <input
+                                        type="text"
+                                        class="w-full px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors bg-white"
+                                        placeholder="${input.placeholder}"
+                                        value="${currentInputs[input.id] || ''}"
+                                        oninput="handleInput(${prompt.id}, '${input.id}', this.value)"
+                                    />
+                                `}
+                            </div>
+                        `).join('')}
+                        <div class="flex justify-end mt-2">
+                            <button onclick="resetInputs(${prompt.id})" class="text-xs text-gray-400 hover:text-gray-600 flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" width="12" height="12"></i> リセット
+                            </button>
+                        </div>
+                    </div>
+                ` : `<p class="text-sm text-gray-400 italic">入力項目はありません。そのままコピーできます。</p>`;
+
+                // 初期プロンプト生成
+                const generatedText = generatePromptText(prompt, currentInputs);
+
+                return `
+                    <div class="bg-white rounded-xl shadow-md border-l-4 overflow-hidden transition-all duration-300" style="border-left-color: ${borderColorCode}">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded text-xs font-semibold ${categoryStyle.bg} ${categoryStyle.color}">
+                                        ${prompt.id}
+                                    </span>
+                                    ${prompt.title.split(' ').slice(1).join(' ')}
+                                </h3>
+                            </div>
+                            
+                            <p class="text-sm text-gray-600 mb-4">${prompt.description}</p>
+
+                            <!-- 入力エリア -->
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-100 mb-4">
+                                <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-1">
+                                    <span class="w-2 h-2 rounded-full bg-red-400"></span>
+                                    入力エリア
+                                </h4>
+                                ${inputsHtml}
+                            </div>
+
+                            <!-- アクションボタン -->
+                            <div class="flex gap-2">
+                                <button
+                                    id="copy-btn-${prompt.id}"
+                                    onclick="copyToClipboard(${prompt.id})"
+                                    class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-md hover:from-blue-700 hover:to-indigo-700 active:scale-95"
+                                >
+                                    <i data-lucide="copy" width="18" height="18"></i>
+                                    <span id="copy-text-${prompt.id}">プロンプトをコピー</span>
+                                </button>
+                                <button 
+                                    onclick="togglePreview(${prompt.id})"
+                                    class="px-3 py-2 text-gray-500 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+                                    title="プレビュー切替"
+                                >
+                                    <i id="preview-icon-${prompt.id}" data-lucide="chevron-down" width="20" height="20"></i>
+                                </button>
+                            </div>
+
+                            <!-- プレビューエリア (初期は非表示) -->
+                            <div id="preview-container-${prompt.id}" class="hidden mt-4 pt-4 border-t border-gray-100 animate-fadeIn">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide">生成プレビュー</h4>
+                                </div>
+                                <div id="preview-text-${prompt.id}" class="bg-gray-800 text-gray-100 p-4 rounded-lg text-xs leading-relaxed font-mono whitespace-pre-wrap overflow-x-auto max-h-60 overflow-y-auto border border-gray-700 shadow-inner preview-area">${generatedText}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // 入力ハンドラ
+        window.handleInput = (promptId, inputId, value) => {
+            if (!inputsState[promptId]) {
+                inputsState[promptId] = {};
+            }
+            inputsState[promptId][inputId] = value;
+
+            // プレビューテキストのみ更新（DOM全体を再描画しない）
+            updatePreviewText(promptId);
+        };
+
+        // リセット
+        window.resetInputs = (promptId) => {
+            if(inputsState[promptId]) {
+                inputsState[promptId] = {};
+                // input要素の値をクリア
+                const container = document.getElementById('prompts-grid'); // または特定のカード内検索
+                // 簡便のため再描画してしまうのが確実だがフォーカス外れるので、DOM操作で消す
+                const inputs = document.querySelectorAll(`input[oninput*="handleInput(${promptId}"], textarea[oninput*="handleInput(${promptId}"]`);
+                inputs.forEach(input => input.value = '');
+                updatePreviewText(promptId);
+            }
+        };
+
+        // プレビューテキストの更新
+        function updatePreviewText(promptId) {
+            const prompt = PROMPTS_DATA.find(p => p.id === promptId);
+            if (!prompt) return;
+
+            const text = generatePromptText(prompt, inputsState[promptId] || {});
+            const previewEl = document.getElementById(`preview-text-${promptId}`);
+            if (previewEl) {
+                previewEl.textContent = text;
+            }
+        }
+
+        // プロンプトテキスト生成ロジック
+        function generatePromptText(prompt, inputs) {
+            let result = prompt.template;
+            if (prompt.inputs) {
+                prompt.inputs.forEach(input => {
+                    const value = inputs[input.id] || `【${input.label}】`;
+                    const regex = new RegExp(`{{${input.id}}}`, 'g');
+                    result = result.replace(regex, value);
+                });
+            }
+            return result;
+        }
+
+        // プレビュー表示切替
+        window.togglePreview = (promptId) => {
+            const container = document.getElementById(`preview-container-${promptId}`);
+            const icon = document.getElementById(`preview-icon-${promptId}`);
+            
+            if (container.classList.contains('hidden')) {
+                container.classList.remove('hidden');
+                // アイコン変更（LucideアイコンのSVG差し替えは面倒なので、コンテナクラスで管理するか、innerHTML書き換え）
+                // 簡易的にinnerHTML書き換え
+                icon.outerHTML = `<i id="preview-icon-${promptId}" data-lucide="chevron-up" width="20" height="20"></i>`;
+            } else {
+                container.classList.add('hidden');
+                icon.outerHTML = `<i id="preview-icon-${promptId}" data-lucide="chevron-down" width="20" height="20"></i>`;
+            }
+            lucide.createIcons();
+        };
+
+        // コピー機能
+        window.copyToClipboard = (promptId) => {
+            const prompt = PROMPTS_DATA.find(p => p.id === promptId);
+            const text = generatePromptText(prompt, inputsState[promptId] || {});
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                
+                // ボタンの見た目変更
+                const btn = document.getElementById(`copy-btn-${promptId}`);
+                const btnText = document.getElementById(`copy-text-${promptId}`);
+                const originalContent = btn.innerHTML;
+                
+                btn.classList.remove('from-blue-600', 'to-indigo-600');
+                btn.classList.add('bg-green-500', 'scale-105');
+                btn.innerHTML = `<i data-lucide="check" width="18" height="18"></i><span>コピーしました！</span>`;
+                lucide.createIcons();
+
+                setTimeout(() => {
+                    btn.classList.remove('bg-green-500', 'scale-105');
+                    btn.classList.add('from-blue-600', 'to-indigo-600');
+                    btn.innerHTML = originalContent; // 元に戻す（アイコン初期化不要）
+                    lucide.createIcons();
+                }, 2000);
+
+            } catch (err) {
+                console.error('Copy failed', err);
+                alert('コピーに失敗しました。');
+            }
+            document.body.removeChild(textArea);
+        };
+
+        // アプリ起動
+        init();
+
+    </script>
+</body>
+</html>
